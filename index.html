@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Viajes de Alta Gama</title>
+    
+    <!-- Meta SEO Básico -->
+    <meta name="description" content="AURA - Agencia de viajes boutique especializada en experiencias de lujo, destinos exóticos y servicio de concierge personalizado.">
+
+    <!-- Tailwind CSS (Framework de utilidad) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display (Lujo) & Lato (Legibilidad) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-black': '#1a1a1a',
+                        'brand-gold': '#C5A059',
+                        'brand-gray': '#F5F5F5',
+                        'brand-text': '#4A4A4A'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados mínimos para efectos suaves */
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #4A4A4A;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .image-hover-zoom {
+            transition: transform 0.7s ease;
+        }
+        .group:hover .image-hover-zoom {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-white antialiased">
+
+    <!-- Navegación -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 cursor-pointer">
+                    <span class="text-2xl font-serif tracking-widest text-white font-semibold">AURA<span class="text-brand-gold">.</span></span>
+                </div>
+                
+                <!-- Menú Desktop -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#destinos" class="text-white hover:text-brand-gold px-3 py-2 text-sm uppercase tracking-wider transition-colors duration-300">Destinos</a>
+                        <a href="#experiencias" class="text-white hover:text-brand-gold px-3 py-2 text-sm uppercase tracking-wider transition-colors duration-300">Experiencias</a>
+                        <a href="#concierge" class="text-white hover:text-brand-gold px-3 py-2 text-sm uppercase tracking-wider transition-colors duration-300">Concierge</a>
+                        <a href="#contacto" class="text-white border border-white hover:bg-white hover:text-brand-black px-5 py-2 text-sm uppercase tracking-wider transition-all duration-300">Consulta Privada</a>
+                    </div>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMenu()" class="text-white hover:text-brand-gold p-2">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil (Oculto por defecto) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-black absolute top-full left-0 w-full py-4 shadow-xl">
+            <div class="px-6 space-y-4 flex flex-col items-center">
+                <a href="#destinos" class="text-gray-300 hover:text-brand-gold block text-sm uppercase tracking-widest">Destinos</a>
+                <a href="#experiencias" class="text-gray-300 hover:text-brand-gold block text-sm uppercase tracking-widest">Experiencias</a>
+                <a href="#concierge" class="text-gray-300 hover:text-brand-gold block text-sm uppercase tracking-widest">Concierge</a>
+                <a href="#contacto" class="text-brand-gold font-semibold block text-sm uppercase tracking-widest">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Overlay oscuro para legibilidad -->
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+        <!-- Imagen de fondo -->
+        <div class="absolute inset-0 bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed transform scale-105"></div>
+        
+        <div class="relative z-20 text-center px-4 max-w-4xl mx-auto fade-in-up">
+            <p class="text-brand-gold uppercase tracking-[0.3em] text-sm mb-4 font-semibold">Redefiniendo el Lujo</p>
+            <h1 class="text-5xl md:text-7xl text-white font-serif mb-6 leading-tight">
+                El arte de viajar <br /> <span class="italic font-light">sin límites</span>
+            </h1>
+            <p class="text-gray-200 text-lg md:text-xl font-light mb-10 max-w-2xl mx-auto">
+                Diseñamos itinerarios a medida para quienes buscan exclusividad, privacidad y momentos inolvidables.
+            </p>
+            <a href="#destinos" class="inline-block bg-white text-brand-black px-8 py-3 uppercase tracking-widest text-sm hover:bg-brand-gold hover:text-white transition-all duration-300">
+                Explorar Colección
+            </a>
+        </div>
+    </header>
+
+    <!-- Sección: Nuestra Filosofía (Texto Minimalista) -->
+    <section class="py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <i data-lucide="compass" class="w-10 h-10 text-brand-gold mx-auto mb-6"></i>
+            <h2 class="text-3xl md:text-4xl text-brand-black mb-8">Curaduría de Excelencia</h2>
+            <p class="text-brand-text leading-relaxed font-light text-lg">
+                En <strong>AURA</strong>, no vendemos viajes; creamos legados. Entendemos que el verdadero lujo reside en los detalles imperceptibles y en el acceso a lo inalcanzable. Desde islas privadas en el Índico hasta expediciones polares personalizadas, nuestro equipo de expertos gestiona cada segundo de su travesía.
+            </p>
+        </div>
+    </section>
+
+    <!-- Sección: Destinos Destacados -->
+    <section id="destinos" class="py-20 bg-brand-gray">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-brand-gold text-sm uppercase tracking-widest font-bold">Selección Mensual</span>
+                    <h2 class="text-4xl text-brand-black mt-2">Destinos Icónicos</h2>
+                </div>
+                <a href="#" class="hidden md:flex items-center text-brand-black hover:text-brand-gold transition-colors text-sm uppercase tracking-widest">
+                    Ver todos <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group relative overflow-hidden h-[500px] cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop" alt="Santorini" class="absolute inset-0 w-full h-full object-cover image-hover-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <span class="block text-brand-gold text-xs uppercase tracking-widest mb-2">Grecia</span>
+                        <h3 class="text-3xl font-serif">Santorini Privado</h3>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group relative overflow-hidden h-[500px] cursor-pointer mt-0 md:-mt-12 shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1938&auto=format&fit=crop" alt="Bali" class="absolute inset-0 w-full h-full object-cover image-hover-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <span class="block text-brand-gold text-xs uppercase tracking-widest mb-2">Indonesia</span>
+                        <h3 class="text-3xl font-serif">Retiro en Ubub</h3>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group relative overflow-hidden h-[500px] cursor-pointer">
+                    <!-- Imagen corregida: Guepardo en la sabana (Enlace estable verificado) -->
+                    <img src="https://images.unsplash.com/photo-1519060825752-c09ef7451516?q=80&w=2070&auto=format&fit=crop" alt="Guepardo en Safari" class="absolute inset-0 w-full h-full object-cover image-hover-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <span class="block text-brand-gold text-xs uppercase tracking-widest mb-2">Tanzania</span>
+                        <h3 class="text-3xl font-serif">Safari Serengeti</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Servicios / Concierge -->
+    <section id="concierge" class="py-24 bg-brand-black text-white relative">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-brand-gold uppercase tracking-widest text-sm font-bold">Servicio Integral</span>
+                <h2 class="text-4xl md:text-5xl font-serif mt-4 mb-6 leading-tight">Más allá de un simple vuelo.</h2>
+                <p class="text-gray-400 font-light mb-8 text-lg">
+                    Gestionamos cada aspecto logístico de su vida para que usted solo se preocupe por disfrutar. Nuestro servicio de Concierge 24/7 está disponible en cualquier zona horaria.
+                </p>
+                
+                <ul class="space-y-6">
+                    <li class="flex items-start">
+                        <div class="bg-brand-gold/20 p-3 rounded-full mr-4">
+                            <i data-lucide="plane" class="text-brand-gold w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif">Aviación Privada</h4>
+                            <p class="text-sm text-gray-500 mt-1">Acceso a flotas de jets privados y traslados en helicóptero.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="bg-brand-gold/20 p-3 rounded-full mr-4">
+                            <i data-lucide="key" class="text-brand-gold w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif">Acceso Exclusivo</h4>
+                            <p class="text-sm text-gray-500 mt-1">Entradas a eventos cerrados, museos fuera de horario y reservas VIP.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="bg-brand-gold/20 p-3 rounded-full mr-4">
+                            <i data-lucide="anchor" class="text-brand-gold w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif">Yates y Veleros</h4>
+                            <p class="text-sm text-gray-500 mt-1">Navegación de lujo por el Mediterráneo y el Caribe.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="relative h-[600px]">
+                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1994&auto=format&fit=crop" alt="Lujo Interior" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                <div class="absolute -bottom-10 -left-10 bg-white p-8 shadow-xl hidden md:block">
+                    <p class="font-serif text-brand-black text-2xl">"La perfección no es un detalle,<br>es un hábito."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios Minimalistas -->
+    <section class="py-20 bg-white text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <i data-lucide="quote" class="w-8 h-8 text-brand-gold mx-auto mb-6 opacity-50"></i>
+            <h3 class="text-2xl md:text-3xl font-serif text-brand-black italic mb-6">
+                "AURA transformó nuestra luna de miel en una obra de arte. La atención al detalle en cada traslado y hotel fue impecable. Simplemente sublime."
+            </h3>
+            <p class="text-sm uppercase tracking-widest text-gray-500">— Familia Valderrama, Ciudad de México</p>
+        </div>
+    </section>
+
+    <!-- Footer / Contacto -->
+    <footer id="contacto" class="bg-brand-gray pt-20 pb-10 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <!-- Columna Brand -->
+            <div class="col-span-1 md:col-span-1">
+                <span class="text-2xl font-serif font-bold text-brand-black">AURA<span class="text-brand-gold">.</span></span>
+                <p class="mt-4 text-gray-500 text-sm leading-relaxed">
+                    Creando experiencias inigualables para el viajero moderno y exigente.
+                </p>
+            </div>
+
+            <!-- Links -->
+            <div>
+                <h4 class="text-brand-black font-bold uppercase text-xs tracking-widest mb-6">Explorar</h4>
+                <ul class="space-y-3 text-sm text-gray-500">
+                    <li><a href="#" class="hover:text-brand-gold transition-colors">Destinos</a></li>
+                    <li><a href="#" class="hover:text-brand-gold transition-colors">Jets Privados</a></li>
+                    <li><a href="#" class="hover:text-brand-gold transition-colors">Villas</a></li>
+                    <li><a href="#" class="hover:text-brand-gold transition-colors">Sobre Nosotros</a></li>
+                </ul>
+            </div>
+
+            <!-- Contacto -->
+            <div>
+                <h4 class="text-brand-black font-bold uppercase text-xs tracking-widest mb-6">Contacto</h4>
+                <ul class="space-y-3 text-sm text-gray-500">
+                    <li class="flex items-center"><i data-lucide="map-pin" class="w-4 h-4 mr-2"></i> Polanco, CDMX</li>
+                    <li class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-2"></i> +52 (55) 1234 5678</li>
+                    <li class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-2"></i> concierge@aura.com</li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div>
+                <h4 class="text-brand-black font-bold uppercase text-xs tracking-widest mb-6">Newsletter</h4>
+                <form class="flex flex-col space-y-3">
+                    <input type="email" placeholder="Su correo electrónico" class="bg-white border border-gray-300 px-4 py-2 text-sm focus:outline-none focus:border-brand-gold transition-colors">
+                    <button type="button" class="bg-brand-black text-white px-4 py-2 text-sm uppercase tracking-widest hover:bg-brand-gold transition-colors duration-300">
+                        Suscribirse
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-300 pt-8 text-center">
+            <p class="text-xs text-gray-400 uppercase tracking-wider">© 2024 AURA Travel Agency. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script>
+        // Inicializar Iconos
+        lucide.createIcons();
+
+        // Control del Navbar al hacer Scroll
+        const navbar = document.getElementById('navbar');
+        const links = navbar.querySelectorAll('a:not(.bg-white)'); // Selecciona enlaces que no son el botón
+        const logo = navbar.querySelector('span');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                
+                // Cambiar color de texto a negro
+                logo.classList.remove('text-white');
+                logo.classList.add('text-brand-black');
+                
+                links.forEach(link => {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-brand-text');
+                });
+            } else {
+                navbar.classList.add('bg-transparent', 'py-4');
+                navbar.classList.remove('bg-white', 'shadow-md');
+
+                // Cambiar color de texto a blanco
+                logo.classList.add('text-white');
+                logo.classList.remove('text-brand-black');
+
+                links.forEach(link => {
+                    link.classList.add('text-white');
+                    link.classList.remove('text-brand-text');
+                });
+            }
+        });
+
+        // Menú Móvil
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
